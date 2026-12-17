@@ -140,6 +140,8 @@
         currentImages = rawList.split(',').map(s => s.trim()).filter(Boolean);
         currentIndex = 0;
 
+        currentImages.forEach(src => { const preload = new Image(); preload.src = src; });
+
         lbImg.alt = item.dataset.title || img.alt;
         lbTitle.textContent = item.dataset.title || '';
         lbMeta.textContent = item.dataset.meta || '';

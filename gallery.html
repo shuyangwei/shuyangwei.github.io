@@ -22,11 +22,13 @@
         <a href="gallery.html" class="active">Gallery</a>
       </nav>
     </header>
-     <!-- Main Content -->
+
+    <!-- Main Content -->
     <main class="content">
+      <!-- Artist Statement -->
       <section class="artist-statement">
         <p>
-          I haven't received systematic training in art, and I paint by following my feelings. 
+          I haven't received systematic training in art, and I paint by following my feelings.
           I still don’t know how to define my style, but the small worlds I create are always full of life. 
         </p>
       </section>
@@ -35,22 +37,22 @@
       <div class="section-title">Selected Works</div>
       <div class="gallery-grid">
 
-        <!-- 作品 1 -->
+        <!-- 作品 1：多张图示例（第一张放整体，后面用英文逗号隔开加细节图） -->
         <figure class="gallery-item"
-                data-full="images/painting1.jpg"
+                data-images="images/painting1.jpg, images/painting1_detail1.jpg, images/painting1_detail2.jpg"
                 data-title="Title of Painting 1"
-                data-meta="Medium (e.g., Oil on canvas), 2026"
-                data-desc="在这里写第一幅画的详细介绍、创作背景或灵感来源。支持写好几句话，弹窗右侧有充足的空间显示。">
+                data-meta="Oil on canvas, 2026"
+                data-desc="在这里写第一幅画的详细介绍、创作背景或灵感来源。弹窗里可以点左右箭头（或按键盘 ← →）查看细节图。">
           <img src="images/painting1.jpg" alt="Title of Painting 1" loading="lazy">
           <figcaption class="gallery-caption">
             <strong>Title of Painting 1</strong><br>
-            Medium, 2026
+            Oil on canvas, 2026
           </figcaption>
         </figure>
 
-        <!-- 作品 2 -->
+        <!-- 作品 2：单张图示例（只有一张图时，弹窗会自动隐藏左右箭头和页码） -->
         <figure class="gallery-item"
-                data-full="images/painting2.jpg"
+                data-images="images/painting2.jpg"
                 data-title="Title of Painting 2"
                 data-meta="Watercolor on paper, 2026"
                 data-desc="在这里写第二幅画的详细介绍。">
@@ -61,9 +63,9 @@
           </figcaption>
         </figure>
 
-        <!-- 作品 3 -->
+        <!-- 作品 3：单张图示例 -->
         <figure class="gallery-item"
-                data-full="images/painting3.jpg"
+                data-images="images/painting3.jpg"
                 data-title="Title of Painting 3"
                 data-meta="Acrylic on canvas, 2025"
                 data-desc="在这里写第三幅画的详细介绍。">
@@ -87,12 +89,15 @@
     </footer>
   </div>
 
-  <!-- Lightbox 弹窗结构（不用改） -->
+  <!-- Lightbox 多图弹窗结构 -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lightbox-card" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
       <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
       <div class="lightbox-media">
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">&#8249;</button>
         <img id="lightbox-img" src="" alt="">
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">&#8250;</button>
+        <div class="lightbox-counter" id="lightbox-counter"></div>
       </div>
       <div class="lightbox-info">
         <h2 class="lightbox-title" id="lightbox-title"></h2>
@@ -102,7 +107,7 @@
     </div>
   </div>
 
-  <!-- Lightbox 交互脚本（不用改） -->
+  <!-- Lightbox 多图交互脚本 -->
   <script>
     const lightbox = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
@@ -110,20 +115,56 @@
     const lbMeta = document.getElementById('lightbox-meta');
     const lbDesc = document.getElementById('lightbox-desc');
     const lbClose = document.getElementById('lightbox-close');
+    const lbPrev = document.getElementById('lightbox-prev');
+    const lbNext = document.getElementById('lightbox-next');
+    const lbCounter = document.getElementById('lightbox-counter');
+
+    let currentImages = [];
+    let currentIndex = 0;
+
+    function updateLightboxImage() {
+      lbImg.src = currentImages[currentIndex];
+      const hasMultiple = currentImages.length > 1;
+      lbPrev.style.display = hasMultiple ? 'flex' : 'none';
+      lbNext.style.display = hasMultiple ? 'flex' : 'none';
+      lbCounter.style.display = hasMultiple ? 'block' : 'none';
+      if (hasMultiple) {
+        lbCounter.textContent = `${currentIndex + 1} / ${currentImages.length}`;
+      }
+    }
 
     document.querySelectorAll('.gallery-item').forEach(item => {
       item.addEventListener('click', () => {
         const img = item.querySelector('img');
-        lbImg.src = item.dataset.full || img.src;
+        const rawList = item.dataset.images || item.dataset.full || img.src;
+        currentImages = rawList.split(',').map(s => s.trim()).filter(Boolean);
+        currentIndex = 0;
+
         lbImg.alt = item.dataset.title || img.alt;
         lbTitle.textContent = item.dataset.title || '';
         lbMeta.textContent = item.dataset.meta || '';
         lbDesc.textContent = item.dataset.desc || '';
+        updateLightboxImage();
+
         lightbox.classList.add('is-open');
         lightbox.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden'; // 打开弹窗时禁止背景滚动
+        document.body.style.overflow = 'hidden';
       });
     });
+
+    function showPrev(e) {
+      if (e) e.stopPropagation();
+      if (currentImages.length <= 1) return;
+      currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+      updateLightboxImage();
+    }
+
+    function showNext(e) {
+      if (e) e.stopPropagation();
+      if (currentImages.length <= 1) return;
+      currentIndex = (currentIndex + 1) % currentImages.length;
+      updateLightboxImage();
+    }
 
     function closeLightbox() {
       lightbox.classList.remove('is-open');
@@ -132,14 +173,17 @@
       document.body.style.overflow = '';
     }
 
+    lbPrev.addEventListener('click', showPrev);
+    lbNext.addEventListener('click', showNext);
     lbClose.addEventListener('click', closeLightbox);
     lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox(); // 点背景空白处关闭
+      if (e.target === lightbox) closeLightbox();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
-        closeLightbox(); // 按 ESC 键关闭
-      }
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'ArrowRight') showNext();
     });
   </script>
 </body>

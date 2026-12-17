@@ -213,3 +213,162 @@ p{ margin: 0 0 14px; }
   margin-top: 28px;
 }
 
+
+/* ===== Gallery 页面专用 ===== */
+.page-gallery .content{
+  max-width: none;
+  margin-top: 28px;
+}
+
+.artist-statement{
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+
+/* 响应式网格：980px 容器下刚好排 3 列 */
+.gallery-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px 24px;
+  margin-bottom: 36px;
+}
+
+.gallery-item{
+  margin: 0;
+  cursor: pointer;
+}
+
+.gallery-item img{
+  width: 100%;
+  aspect-ratio: 4 / 3;    
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  border: 1px solid var(--line);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-item:hover img{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.08);
+}
+
+.gallery-caption{
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.gallery-caption strong{
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ===== Lightbox 弹窗样式 ===== */
+.lightbox{
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 24, 39, 0.78);
+  padding: 24px;
+}
+
+.lightbox.is-open{
+  display: flex;
+}
+
+.lightbox-card{
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 14px;
+  max-width: 960px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr);
+  gap: 0;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+.lightbox-media{
+  background: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-media img{
+  max-width: 100%;
+  max-height: 75vh;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+
+.lightbox-info{
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lightbox-title{
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.lightbox-meta{
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.lightbox-desc{
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.lightbox-close{
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.lightbox-close:hover{
+  color: var(--text);
+}
+
+/* 手机端弹窗自动改为上下结构 */
+@media (max-width: 760px){
+  .lightbox-card{
+    grid-template-columns: 1fr;
+  }
+  .lightbox-media{
+    padding: 16px;
+  }
+  .lightbox-media img{
+    max-height: 55vh;
+  }
+  .lightbox-info{
+    padding: 20px;
+  }
+}

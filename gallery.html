@@ -1,1 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery · Shuyang Wei</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-gallery">
+  <div class="container">
 
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-name">Shuyang Wei</span>
+        <span class="brand-cjk cjk">魏淑阳</span>
+      </div>
+      <nav class="topnav">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Artist Statement -->
+      <section class="artist-statement">
+        <div class="section-title" style="margin-top: 0;">Artist Statement</div>
+        <p>
+          Here goes your artist statement. Describe your medium, themes, inspiration, or how your visual art connects with (or offers a contrast to) your research in linguistics.
+        </p>
+      </section>
+
+      <!-- Works Grid (最新作品放最前面) -->
+      <div class="section-title">Selected Works</div>
+      <div class="gallery-grid">
+
+        <!-- 作品 1 -->
+        <figure class="gallery-item"
+                data-full="images/painting1.jpg"
+                data-title="Title of Painting 1"
+                data-meta="Medium (e.g., Oil on canvas), 2026"
+                data-desc="在这里写第一幅画的详细介绍、创作背景或灵感来源。支持写好几句话，弹窗右侧有充足的空间显示。">
+          <img src="images/painting1.jpg" alt="Title of Painting 1" loading="lazy">
+          <figcaption class="gallery-caption">
+            <strong>Title of Painting 1</strong><br>
+            Medium, 2026
+          </figcaption>
+        </figure>
+
+        <!-- 作品 2 -->
+        <figure class="gallery-item"
+                data-full="images/painting2.jpg"
+                data-title="Title of Painting 2"
+                data-meta="Watercolor on paper, 2026"
+                data-desc="在这里写第二幅画的详细介绍。">
+          <img src="images/painting2.jpg" alt="Title of Painting 2" loading="lazy">
+          <figcaption class="gallery-caption">
+            <strong>Title of Painting 2</strong><br>
+            Watercolor on paper, 2026
+          </figcaption>
+        </figure>
+
+        <!-- 作品 3 -->
+        <figure class="gallery-item"
+                data-full="images/painting3.jpg"
+                data-title="Title of Painting 3"
+                data-meta="Acrylic on canvas, 2025"
+                data-desc="在这里写第三幅画的详细介绍。">
+          <img src="images/painting3.jpg" alt="Title of Painting 3" loading="lazy">
+          <figcaption class="gallery-caption">
+            <strong>Title of Painting 3</strong><br>
+            Acrylic on canvas, 2025
+          </figcaption>
+        </figure>
+
+        <!-- 以后想加新画，直接复制上面一整段 <figure>...</figure> 贴到最前面（按最新时间倒序）即可 -->
+
+      </div>
+    </main>
+
+    <hr class="rule">
+
+    <!-- Footer -->
+    <footer class="footer">
+      © 2026 Shuyang Wei · she/her
+    </footer>
+  </div>
+
+  <!-- Lightbox 弹窗结构（不用改） -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-card" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <div class="lightbox-info">
+        <h2 class="lightbox-title" id="lightbox-title"></h2>
+        <p class="lightbox-meta" id="lightbox-meta"></p>
+        <p class="lightbox-desc" id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox 交互脚本（不用改） -->
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbMeta = document.getElementById('lightbox-meta');
+    const lbDesc = document.getElementById('lightbox-desc');
+    const lbClose = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        lbImg.src = item.dataset.full || img.src;
+        lbImg.alt = item.dataset.title || img.alt;
+        lbTitle.textContent = item.dataset.title || '';
+        lbMeta.textContent = item.dataset.meta || '';
+        lbDesc.textContent = item.dataset.desc || '';
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden'; // 打开弹窗时禁止背景滚动
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lbImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox(); // 点背景空白处关闭
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+        closeLightbox(); // 按 ESC 键关闭
+      }
+    });
+  </script>
+</body>
+</html>

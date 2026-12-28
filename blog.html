@@ -31,25 +31,27 @@
     </header>
 
     <section class="content">
-      <p>
-        This is a place for sharing my reading notes, thoughts, reflections on linguistics, research methods, and PhD training.
-      </p>
+      <!-- 顶部左右两栏：左边介绍，右边搜索与标签 -->
+      <div class="blog-header">
+        <p class="blog-intro">
+          This is a place for sharing my reading notes, thoughts, reflections on linguistics, research methods, and PhD training.
+        </p>
 
-      <!-- 搜索框与标签筛选 -->
-      <div class="blog-controls">
-        <input
-          type="text"
-          id="searchInput"
-          class="blog-search"
-          placeholder="Search notes by keyword..."
-          aria-label="Search blog posts"
-        />
-        <div class="tag-filters" id="tagFilters">
-          <button class="tag-btn active" data-tag="all">All</button>
-          <button class="tag-btn" data-tag="phonetics">Phonetics</button>
-          <button class="tag-btn" data-tag="methods">Methods</button>
-          <button class="tag-btn" data-tag="reading">Reading Notes</button>
-          <button class="tag-btn" data-tag="phd">PhD Life</button>
+        <div class="blog-controls">
+          <input
+            type="text"
+            id="searchInput"
+            class="blog-search"
+            placeholder="Search full text or title..."
+            aria-label="Search blog posts"
+          />
+          <div class="tag-filters" id="tagFilters">
+            <button class="tag-btn active" data-tag="all">All</button>
+            <button class="tag-btn" data-tag="phonetics">Phonetics</button>
+            <button class="tag-btn" data-tag="methods">Methods</button>
+            <button class="tag-btn" data-tag="reading">Reading Notes</button>
+            <button class="tag-btn" data-tag="phd">PhD Life</button>
+          </div>
         </div>
       </div>
 
@@ -92,20 +94,51 @@
 
     const searchInput = document.getElementById("searchInput");
     const tagButtons = document.querySelectorAll(".tag-btn");
-    const posts = document.querySelectorAll(".blog-item");
+    const posts = Array.from(document.querySelectorAll(".blog-item"));
     const noResults = document.getElementById("noResults");
 
     let activeTag = "all";
+
+    // 给每篇文章建立全文索引（标题 + 简介 + 抓取的正文）
+    const fullTextMap = new Map();
+
+    posts.forEach(post => {
+      // 先存入列表页自带的标题、简介和标签
+      fullTextMap.set(post, post.textContent.toLowerCase());
+
+      // 自动读取对应文章的 HTML 正文（部署到 GitHub Pages 后生效）
+      const link = post.querySelector(".blog-title");
+      const href = link ? link.getAttribute("href") : null;
+      if (href) {
+        fetch(href)
+          .then(res => (res.ok ? res.text() : ""))
+          .then(html => {
+            if (!html) return;
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            
+            const contentEl = doc.querySelector("section.content") || doc.querySelector("main") || doc.body;
+            const bodyText = contentEl ? contentEl.textContent : "";
+            fullTextMap.set(post, (post.textContent + " " + bodyText).toLowerCase());
+            
+            if (searchInput.value.trim() !== "") {
+              filterPosts();
+            }
+          })
+          .catch(() => {
+            
+          });
+      }
+    });
 
     function filterPosts() {
       const query = searchInput.value.toLowerCase().trim();
       let visibleCount = 0;
 
       posts.forEach(post => {
-        const text = post.textContent.toLowerCase();
+        const text = fullTextMap.get(post) || post.textContent.toLowerCase();
         const tags = (post.dataset.tags || "").toLowerCase().split(" ");
 
-        const matchesSearch = text.includes(query);
+        const matchesSearch = query === "" || text.includes(query);
         const matchesTag = activeTag === "all" || tags.includes(activeTag);
 
         if (matchesSearch && matchesTag) {

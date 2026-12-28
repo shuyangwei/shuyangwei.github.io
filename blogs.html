@@ -3,16 +3,101 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Research · Shuyang Wei</title>
+  <title>Blogs · Shuyang Wei</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css" type="text/css">
+
+  <style>
+    .blog-controls {
+      margin: 24px 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .blog-search {
+      width: 100%;
+      max-width: 420px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      outline: none;
+    }
+    .blog-search:focus {
+      border-color: #2563eb;
+    }
+    .tag-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-btn {
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      background: #f6f8fa;
+      color: #444;
+      border: 1px solid #d0d7de;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tag-btn.active {
+      background: #1f2937;
+      color: #fff;
+      border-color: #1f2937;
+    }
+    .blog-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .blog-item {
+      padding: 16px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .blog-meta {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 4px;
+    }
+    .blog-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: inherit;
+    }
+    .blog-title:hover {
+      text-decoration: underline;
+    }
+    .blog-desc {
+      margin: 6px 0 8px;
+      font-size: 0.95rem;
+      color: #444;
+    }
+    .blog-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: #555;
+      background: #f1f3f5;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+    .no-results {
+      color: #666;
+      font-size: 0.95rem;
+      margin-top: 16px;
+      display: none;
+    }
+  </style>
 </head>
 
-<body class="page-research">
+<body class="page-blogs">
   <main class="container">
 
     <header class="topbar">
@@ -30,16 +115,53 @@
       </nav>
     </header>
 
-
     <section class="content">
-<p>
-  This is a place for sharing my reading notes, thoughts, reflections on linguistics, research methods, and PhD training.
+      <p>
+        This is a place for sharing my reading notes, thoughts, reflections on linguistics, research methods, and PhD training.
+      </p>
 
- 
-</p>
-
-
+      <!-- 搜索框与标签筛选 -->
+      <div class="blog-controls">
+        <input
+          type="text"
+          id="searchInput"
+          class="blog-search"
+          placeholder="Search notes by keyword..."
+          aria-label="Search blog posts"
+        />
+        <div class="tag-filters" id="tagFilters">
+          <button class="tag-btn active" data-tag="all">All</button>
+          <button class="tag-btn" data-tag="phonetics">Phonetics</button>
+          <button class="tag-btn" data-tag="methods">Methods</button>
+          <button class="tag-btn" data-tag="reading">Reading Notes</button>
+          <button class="tag-btn" data-tag="phd">PhD Life</button>
+        </div>
       </div>
+
+      <!-- 文章列表 -->
+      <ul class="blog-list" id="blogList">
+        <li class="blog-item" data-tags="phonetics methods">
+          <div class="blog-meta">2026-12-28</div>
+          <a class="blog-title" href="blogs/sample-post.html">Notes on Post-Focus Compression in Mandarin</a>
+          <p class="blog-desc">Some quick observations and acoustic analysis notes on Mandarin focus and prosody.</p>
+          <div>
+            <span class="blog-tag">#phonetics</span>
+            <span class="blog-tag">#methods</span>
+          </div>
+        </li>
+
+        <li class="blog-item" data-tags="reading phd">
+          <div class="blog-meta">2026-12-20</div>
+          <a class="blog-title" href="blogs/another-post.html">Reading Note: Example Linguistics Paper</a>
+          <p class="blog-desc">Key takeaways, experimental design thoughts, and open questions.</p>
+          <div>
+            <span class="blog-tag">#reading</span>
+            <span class="blog-tag">#phd</span>
+          </div>
+        </li>
+      </ul>
+
+      <p class="no-results" id="noResults">No matching posts found.</p>
     </section>
 
     <hr class="rule">
@@ -52,6 +174,46 @@
 
   <script>
     document.getElementById("y").textContent = new Date().getFullYear();
+
+    const searchInput = document.getElementById("searchInput");
+    const tagButtons = document.querySelectorAll(".tag-btn");
+    const posts = document.querySelectorAll(".blog-item");
+    const noResults = document.getElementById("noResults");
+
+    let activeTag = "all";
+
+    function filterPosts() {
+      const query = searchInput.value.toLowerCase().trim();
+      let visibleCount = 0;
+
+      posts.forEach(post => {
+        const text = post.textContent.toLowerCase();
+        const tags = (post.dataset.tags || "").toLowerCase().split(" ");
+
+        const matchesSearch = text.includes(query);
+        const matchesTag = activeTag === "all" || tags.includes(activeTag);
+
+        if (matchesSearch && matchesTag) {
+          post.style.display = "";
+          visibleCount++;
+        } else {
+          post.style.display = "none";
+        }
+      });
+
+      noResults.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", filterPosts);
+
+    tagButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tagButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTag = btn.dataset.tag;
+        filterPosts();
+      });
+    });
   </script>
 </body>
 </html>

@@ -194,26 +194,42 @@ p{ margin: 0 0 14px; }
   }
 }
 
-/*单栏子页面统一设置（放开宽度 + 补齐顶部间距）*/
+/* 单栏子页面统一设置（放开宽度 + 补齐顶部间距） */
 .page-research .content,
 .page-about .content,
 .page-gallery .content,
-.page-blog .content{
+.page-blog .content,
+.page-blogs .content{
   max-width: none;
   margin-top: 28px;
 }
 
-/*Blogs 页面专用*/
+/* ===== Blog 页面专用 ===== */
+.blog-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px;
+  margin-bottom: 24px;
+}
+
+.blog-intro{
+  flex: 1;
+  max-width: 520px;
+  margin: 0;
+}
+
 .blog-controls{
-  margin: 24px 0 20px;
+  width: 340px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  align-items: flex-end;
 }
 
 .blog-search{
   width: 100%;
-  max-width: 420px;
   padding: 8px 12px;
   font-family: inherit;
   font-size: 0.95rem;
@@ -231,7 +247,23 @@ p{ margin: 0 0 14px; }
 .tag-filters{
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* 手机端自动改为上下排列 */
+@media (max-width: 760px){
+  .blog-header{
+    flex-direction: column;
+    gap: 16px;
+  }
+  .blog-controls{
+    width: 100%;
+    align-items: flex-start;
+  }
+  .tag-filters{
+    justify-content: flex-start;
+  }
 }
 
 .tag-btn{

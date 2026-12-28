@@ -51,7 +51,6 @@ a:hover{ text-decoration:underline; }
   border-bottom: 1px solid var(--line);
 }
 
-
 .brand{
   display:flex;
   gap:10px;
@@ -97,17 +96,16 @@ a:hover{ text-decoration:underline; }
   margin-top: 28px;
 }
 
-
 .sidebar {
-  width: 100%;       
+  width: 100%;
 }
 
 .avatar {
-  width: 100%;           
+  width: 100%;
   max-width: 100%;
-  height: auto;         
+  height: auto;
   display: block;
-  border-radius: 12px;  
+  border-radius: 12px;
 }
 
 .meta{
@@ -195,31 +193,122 @@ p{ margin: 0 0 14px; }
     top: 28px;
   }
 }
-/* Research 页面专用：放开正文宽度 */
-.page-research .content{
-  max-width: none;
-}
 
-/* Research 页：补齐和 Home 一样的顶部间距 */
-.page-research .content{
+/*单栏子页面统一设置（放开宽度 + 补齐顶部间距）*/
+.page-research .content,
+.page-about .content,
+.page-gallery .content,
+.page-blogs .content{
+  max-width: none;
   margin-top: 28px;
 }
 
-.page-about .content{
-  max-width: none;
+/*Blogs 页面专用*/
+.blog-controls{
+  margin: 24px 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.page-about .content{
-  margin-top: 28px;
+.blog-search{
+  width: 100%;
+  max-width: 420px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  outline: none;
 }
 
+.blog-search:focus{
+  border-color: var(--link);
+}
+
+.tag-filters{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-btn{
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  background: #f9fafb;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tag-btn:hover{
+  color: var(--text);
+  border-color: #d1d5db;
+}
+
+.tag-btn.active{
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.blog-list{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.blog-item{
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.blog-meta{
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.blog-title{
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.blog-title:hover{
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.blog-desc{
+  margin: 6px 0 8px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.blog-tag{
+  display: inline-block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: #f3f4f6;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 6px;
+}
+
+.no-results{
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 16px;
+  display: none;
+}
 
 /* ===== Gallery 页面专用 ===== */
-.page-gallery .content{
-  max-width: none;
-  margin-top: 28px;
-}
-
 .artist-statement{
   max-width: 720px;
   margin-bottom: 36px;
@@ -240,7 +329,7 @@ p{ margin: 0 0 14px; }
 
 .gallery-item img{
   width: 100%;
-  aspect-ratio: 4 / 3;    
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 10px;
   display: block;
@@ -297,6 +386,7 @@ p{ margin: 0 0 14px; }
 }
 
 .lightbox-media{
+  position: relative;
   background: #f9fafb;
   display: flex;
   align-items: center;
@@ -374,10 +464,6 @@ p{ margin: 0 0 14px; }
 }
 
 /* ===== Lightbox 多图轮播箭头与页码 ===== */
-.lightbox-media{
-  position: relative;
-}
-
 .lightbox-nav{
   position: absolute;
   top: 50%;

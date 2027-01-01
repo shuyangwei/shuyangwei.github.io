@@ -115,24 +115,88 @@ a:hover{ text-decoration:underline; }
   line-height: 1.55;
 }
 
+/* ===== Social and Academic Icons ===== */
+
 .icons{
-  display:flex;
-  gap: 12px;
-  flex-wrap:wrap;
-  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  flex-wrap: wrap;
+  margin-top: 12px;
 }
 
 .icons a{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
   border: none;
   background: transparent;
-  color: var(--muted);
-  font-size: 18px;
+  color: #555d68;
+
+  font-size: 24px;
   line-height: 1;
   padding: 2px;
+
+  text-decoration: none;
+
+  transition: color 0.2s ease, transform 0.2s ease;
 }
+
+/* Hover effect */
 .icons a:hover{
-  color: var(--text);
-  text-decoration:none;
+  color: var(--link);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+
+/* ===== Custom Tooltip ===== */
+
+.icons a::after{
+  content: attr(data-tooltip);
+
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+
+  transform: translateX(-50%) translateY(4px);
+
+  padding: 6px 10px;
+  border-radius: 5px;
+
+  background: #333942;
+  color: #ffffff;
+
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  pointer-events: none;
+}
+
+.icons a:hover::after,
+.icons a:focus-visible::after{
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+/* Keyboard accessibility */
+
+.icons a:focus-visible{
+  outline: 2px solid var(--link);
+  outline-offset: 5px;
+  border-radius: 3px;
 }
 
 /* Content */
